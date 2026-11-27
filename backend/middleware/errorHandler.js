@@ -10,6 +10,11 @@ import multer from "multer";
 export const errorHandler = (err, req, res, next) => {
   console.error(err);
 
+  // Imagen más grande que el límite de subida
+  if (err.code === "LIMIT_FILE_SIZE") {
+    return res.status(400).json({ message: "La imagen supera el tamaño máximo de 4MB." });
+  }
+
   // Errores de Multer (archivo muy grande, tipo no permitido, etc.)
   if (err instanceof multer.MulterError || err.message?.includes("Formato no soportado")) {
     return res.status(400).json({ message: err.message });
@@ -29,7 +34,7 @@ export const errorHandler = (err, req, res, next) => {
   res.status(err.status || 500).json({ message: err.message || "Error interno del servidor" });
 };
 
-/**
+/* *
  * Middleware para rutas que no existen (404).
  */
 export const notFound = (req, res) => {

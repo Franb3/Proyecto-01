@@ -1,34 +1,12 @@
 import express from "express";
 import mongoose from "mongoose";
-import path from "node:path";
-import fs from "node:fs";
-import { fileURLToPath } from "node:url";
 import Art, { formatArt } from "../models/Art.js";
 import { protect, optionalAuth } from "../middleware/auth.js";
 import { upload, compressImage } from "../middleware/upload.js";
 import { validate } from "../middleware/validate.js";
 import { createArtSchema, updateArtSchema, listArtQuerySchema } from "../schemas/artSchemas.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const uploadsDir = path.join(__dirname, "..", "uploads");
-
 const router = express.Router();
-
-/* *
- * Borra un archivo de imagen del disco de forma segura.
- * No lanza error si el archivo ya no existe (por ejemplo, si se
- * borró manualmente), solo lo registra en consola.
- * @param {string} filename - nombre del archivo dentro de /uploads
- */
-const deleteImageFile = (filename) => {
-  if (!filename) return;
-  const filePath = path.join(uploadsDir, filename);
-  fs.unlink(filePath, (err) => {
-    if (err && err.code !== "ENOENT") {
-      console.error(`No se pudo borrar la imagen ${filename}:`, err.message);
-    }
-  });
-};
 
 /* *
  * GET /api/art
@@ -69,6 +47,7 @@ router.get("/", optionalAuth, validate(listArtQuerySchema, "query"), async (req,
     const [items, total] = await Promise.all([
       Art.aggregate([
         { $match: filter },
+        { $project: { imageData: 0 } }, // sin el binario: pesa y no hace falta en el listado
         ...sortStage,
         { $skip: (page - 1) * limit },
         { $limit: limit },
@@ -83,6 +62,26 @@ router.get("/", optionalAuth, validate(listArtQuerySchema, "query"), async (req,
       total,
       totalPages: Math.max(1, Math.ceil(total / limit)),
     });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/* *
+ * GET /api/art/:id/image
+ * Devuelve la imagen de una obra (el binario guardado en MongoDB).
+ * Es pública. Se cachea por un año en el navegador/CDN porque la URL
+ * incluye "?v=<fecha de modificación>", que cambia al reemplazar la imagen.
+ */
+router.get("/:id/image", async (req, res, next) => {
+  try {
+    const art = await Art.findById(req.params.id).select("+imageData imageType");
+    if (!art || !art.imageData) {
+      return res.status(404).json({ message: "Imagen no encontrada" });
+    }
+    res.set("Content-Type", art.imageType || "image/webp");
+    res.set("Cache-Control", "public, max-age=31536000, immutable");
+    res.send(art.imageData);
   } catch (error) {
     next(error);
   }
@@ -108,7 +107,7 @@ router.get("/:id", optionalAuth, async (req, res, next) => {
  * POST /api/art
  * Crea una obra nueva. Requiere estar logueado (protect) y enviar
  * la imagen como multipart/form-data en el campo "image"
- * (upload.single se encarga de guardarla en /uploads).
+ * (upload.single la recibe y compressImage la comprime; se guarda en MongoDB).
  */
 router.post("/", protect, upload.single("image"), validate(createArtSchema), compressImage, async (req, res, next) => {
   try {
@@ -120,13 +119,13 @@ router.post("/", protect, upload.single("image"), validate(createArtSchema), com
 
     const art = await Art.create({
       title,
-      image: req.file.filename,
+      imageData: req.file.buffer,
+      imageType: req.file.mimetype,
       owner: req.user._id,
     });
 
     res.status(201).json(art.toClientJSON(req.user._id));
   } catch (error) {
-    if (req.file) deleteImageFile(req.file.filename);
     next(error);
   }
 });
@@ -135,19 +134,17 @@ router.post("/", protect, upload.single("image"), validate(createArtSchema), com
  * PUT /api/art/:id
  * Edita una obra existente. Solo el dueño puede editarla.
  * La imagen es opcional: si se envía una nueva, reemplaza a la
- * anterior (y se borra el archivo viejo del disco).
+ * anterior.
  */
 router.put("/:id", protect, upload.single("image"), validate(updateArtSchema), compressImage, async (req, res, next) => {
   try {
     const art = await Art.findById(req.params.id);
 
     if (!art) {
-      if (req.file) deleteImageFile(req.file.filename);
       return res.status(404).json({ message: "Obra no encontrada" });
     }
 
     if (art.owner.toString() !== req.user._id.toString()) {
-      if (req.file) deleteImageFile(req.file.filename);
       return res.status(403).json({ message: "No tienes permiso para editar esta obra" });
     }
 
@@ -155,15 +152,13 @@ router.put("/:id", protect, upload.single("image"), validate(updateArtSchema), c
     if (title) art.title = title;
 
     if (req.file) {
-      const oldImage = art.image;
-      art.image = req.file.filename;
-      deleteImageFile(oldImage);
+      art.imageData = req.file.buffer;
+      art.imageType = req.file.mimetype;
     }
 
     await art.save();
     res.json(art.toClientJSON(req.user._id));
   } catch (error) {
-    if (req.file) deleteImageFile(req.file.filename);
     next(error);
   }
 });
@@ -201,8 +196,8 @@ router.put("/:id/like", protect, async (req, res, next) => {
 
 /* *
  * DELETE /api/art/:id
- * Elimina una obra. Solo el dueño puede borrarla. También borra
- * la imagen asociada del disco para no dejar archivos huérfanos.
+ * Elimina una obra (y con ella su imagen, que vive en el mismo documento).
+ * Solo el dueño puede borrarla.
  */
 router.delete("/:id", protect, async (req, res, next) => {
   try {
@@ -216,7 +211,6 @@ router.delete("/:id", protect, async (req, res, next) => {
       return res.status(403).json({ message: "No tienes permiso para eliminar esta obra" });
     }
 
-    deleteImageFile(art.image);
     await art.deleteOne();
 
     res.json({ message: "Obra eliminada correctamente" });

@@ -68,7 +68,7 @@ function Uploader({ onUpload }) {
       />
 
       <label className="file-input">
-        {file ? file.name : "Elegir imagen (JPG, PNG, GIF o WEBP, máx. 10MB)"}
+        {file ? file.name : "Elegir imagen (JPG, PNG, GIF o WEBP, máx. 4MB)"}
         <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" onChange={handleFileChange} />
       </label>
 

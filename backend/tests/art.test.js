@@ -52,8 +52,19 @@ describe("CRUD: /api/art", () => {
 
     assert.equal(res.status, 201);
     assert.equal(res.body.title, "Mi primera obra");
-    assert.ok(res.body.imageUrl.startsWith("/uploads/"));
+    assert.ok(res.body.imageUrl.startsWith(`/api/art/${res.body._id}/image`));
+    assert.equal(res.body.imageData, undefined, "el binario no debe viajar en el JSON");
     assert.equal(res.body.likesCount, 0);
+  });
+
+  test("sirve la imagen guardada en MongoDB", async () => {
+    const { token } = await registerUser();
+    const created = await createArt(token, "Con imagen");
+
+    const res = await request(app).get(created.body.imageUrl);
+
+    assert.equal(res.status, 200);
+    assert.match(res.headers["content-type"], /image\/webp/);
   });
 
   test("rechaza crear una obra sin imagen", async () => {
