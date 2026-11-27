@@ -1,0 +1,175 @@
+:root {
+  --color-bg: #2d347d;
+  --color-surface: #1b1a17;
+  --color-surface-hover: #221f1b;
+  --color-border: #c7a7ff;
+  --color-text: #ede7da;
+  --color-text-muted: #dd9aba;
+  --color-accent: #acacac;
+  --color-accent-hover: #898989;
+  --color-danger: #c1553d;
+  --color-danger-hover: #d66a50;
+
+  /* Un color distinto por cada acción de la galería, para que se
+     puedan distinguir de un vistazo (like, compartir, ver, editar,
+     eliminar). */
+  --color-like: #e35d76;
+  --color-like-hover: #ef7890;
+  --color-share: #4fb3bf;
+  --color-share-hover: #66cad6;
+  --color-view: #9083e0;
+  --color-view-hover: #a89bf2;
+  --color-edit: #5b8dd6;
+  --color-edit-hover: #74a3ec;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --radius: 4px;
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse 1200px 600px at 50% -10%, #1c1a16 0%, var(--color-bg) 55%),
+    var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+input {
+  font-family: var(--font-body);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 1.5rem 1rem 3rem;
+  }
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-size: 0.95rem;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn-link:hover {
+  color: var(--color-accent-hover);
+}
+
+.cta-login {
+  text-align: center;
+  color: var(--color-text-muted);
+  margin-bottom: 2.5rem;
+}
+
+.gallery-status {
+  text-align: center;
+  color: var(--color-text-muted);
+  margin: 3rem 0;
+}
+
+.gallery-status--error {
+  color: var(--color-danger);
+}
+
+/* Formularios compartidos entre Uploader y edición inline */
+.file-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.file-input:hover {
+  border-color: var(--color-accent);
+}
+
+.file-input input[type="file"] {
+  display: none;
+}
+
+.uploader-error {
+  color: var(--color-danger);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+.btn-load-more {
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.65rem 1.75rem;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-load-more:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-load-more:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

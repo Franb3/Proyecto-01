@@ -1,0 +1,74 @@
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 8, 7, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 110;
+  padding: 1rem;
+}
+
+.confirm-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: var(--shadow-card);
+}
+
+.confirm-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.confirm-card p {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin: 0 0 1.5rem;
+  line-height: 1.5;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+}
+
+.confirm-actions button {
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.confirm-cancel {
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.confirm-cancel:hover {
+  color: var(--color-text);
+}
+
+.confirm-ok {
+  background: var(--color-accent);
+  border: none;
+  color: #1b1a17;
+}
+
+.confirm-ok:hover {
+  background: var(--color-accent-hover);
+}
+
+.confirm-ok--danger {
+  background: var(--color-danger);
+  color: #1f1210;
+}
+
+.confirm-ok--danger:hover {
+  background: var(--color-danger-hover);
+}

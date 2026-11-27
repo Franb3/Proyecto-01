@@ -1,0 +1,56 @@
+.uploader {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  max-width: 480px;
+  margin: 0 auto 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.uploader h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.uploader .formt {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.85rem;
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.uploader .formt:focus {
+  border-color: var(--color-accent);
+}
+
+.uploader-preview {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+
+.uploader button[type="submit"] {
+  background: var(--color-accent);
+  color: #1b1a17;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.uploader button[type="submit"]:hover {
+  background: var(--color-accent-hover);
+}
+
+.uploader button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

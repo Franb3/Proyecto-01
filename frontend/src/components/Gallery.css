@@ -1,0 +1,274 @@
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+@media (max-width: 480px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.gallery-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  margin: 4rem 0;
+}
+
+.gallery-empty svg {
+  width: 42px;
+  height: 42px;
+  color: var(--color-border);
+}
+
+.gallery-empty p {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.gallery-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 1.1rem 1.1rem 1.25rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-4px);
+  border-color: #4a4436;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.gallery-image-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  background: linear-gradient(155deg, #221f1a, #1a1815);
+  cursor: zoom-in;
+}
+
+.gallery-image-btn::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--color-accent);
+  opacity: 0.4;
+  border-radius: 2px;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.gallery-item:hover .gallery-image-btn::after {
+  opacity: 0.75;
+}
+
+.gallery-image-frame {
+  display: block;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.045);
+}
+
+.gallery-item h3 {
+  font-size: 1.1rem;
+  margin: 1rem 0 0.2rem;
+  line-height: 1.3;
+}
+
+.gallery-author {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  margin: 0 0 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.gallery-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.icon-glyph {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: var(--color-text-muted);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.icon-btn-count {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.icon-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Cada acción tiene su propio color al pasar el mouse, y queda fijo
+   ese color cuando está "activa" (like ya dado, enlace recién copiado). */
+.icon-btn--like:hover,
+.icon-btn--like.icon-btn--active {
+  color: var(--color-like);
+  border-color: var(--color-like);
+  background: rgba(227, 93, 118, 0.1);
+}
+
+.icon-btn--share:hover,
+.icon-btn--share.icon-btn--active {
+  color: var(--color-share);
+  border-color: var(--color-share);
+  background: rgba(79, 179, 191, 0.1);
+}
+
+.icon-btn--view:hover {
+  color: var(--color-view);
+  border-color: var(--color-view);
+  background: rgba(144, 131, 224, 0.1);
+}
+
+.gallery-hint {
+  font-size: 0.75rem;
+  color: var(--color-share);
+  margin: 0.6rem 0 0;
+}
+
+.gallery-owner-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.gallery-owner-actions button {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.gallery-owner-actions button:active {
+  transform: scale(0.96);
+}
+
+/* Editar y Eliminar llevan cada uno un color propio, siempre visible
+   (no solo al pasar el mouse), para que se distingan de un vistazo. */
+.btn-edit {
+  color: var(--color-edit);
+  border-color: var(--color-edit) !important;
+}
+
+.btn-edit:hover {
+  background: var(--color-edit);
+  color: #14181f;
+}
+
+.btn-delete {
+  color: var(--color-danger);
+  border-color: var(--color-danger) !important;
+}
+
+.btn-delete:hover {
+  background: var(--color-danger);
+  color: #1f1210;
+}
+
+.btn-delete:disabled,
+.btn-edit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Modo edición inline */
+.gallery-item--editing form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.gallery-item--editing input[type="text"] {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.7rem;
+  color: var(--color-text);
+}
+
+.file-input--compact {
+  padding: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.gallery-edit-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.gallery-edit-actions button {
+  flex: 1;
+  border-radius: 999px;
+  padding: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.gallery-edit-actions button[type="submit"] {
+  background: var(--color-accent);
+  border: none;
+  color: #1b1a17;
+  font-weight: 600;
+}
+
+.gallery-edit-actions button[type="button"] {
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}

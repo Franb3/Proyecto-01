@@ -1,0 +1,8 @@
+node_modules
+.env
+*.log
+seedTestUser.js
+# Imágenes subidas por los usuarios: no deben ir al repositorio,
+# solo la carpeta debe existir (se mantiene con .gitkeep).
+uploads/*
+!uploads/.gitkeep

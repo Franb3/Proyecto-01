@@ -1,0 +1,70 @@
+.skeleton-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 1.1rem 1.1rem 1.25rem;
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: #232019;
+  border-radius: 4px;
+}
+
+/* La franja que "recorre" cada bloque, dando la sensación de carga. */
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.12), transparent);
+  animation: skeleton-sweep 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 1rem;
+}
+
+.skeleton-line {
+  height: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.skeleton-line--title {
+  width: 70%;
+  height: 1.1rem;
+}
+
+.skeleton-line--author {
+  width: 40%;
+  height: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.skeleton-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.skeleton-pill {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+}

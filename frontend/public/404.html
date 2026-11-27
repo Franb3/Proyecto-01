@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página no encontrada — Artwork Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Mismos tokens de diseño que frontend/src/styles/index.css,
+         copiados acá porque esta página es estática (no pasa por Vite)
+         y se sirve directo por el hosting cuando una ruta no existe. */
+      :root {
+        --color-bg: #2d347d;
+        --color-surface: #1b1a17;
+        --color-border: #c7a7ff;
+        --color-text: #ede7da;
+        --color-text-muted: #dd9aba;
+        --color-accent: #acacac;
+        --color-accent-hover: #898989;
+        --font-display: "Fraunces", Georgia, serif;
+        --font-body: "Inter", system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(
+            ellipse 1200px 600px at 50% -10%,
+            #1c1a16 0%,
+            var(--color-bg) 55%
+          ),
+          var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        padding: 1.5rem;
+      }
+
+      .not-found {
+        text-align: center;
+        max-width: 420px;
+      }
+
+      /* Mismo lenguaje visual que el marco de las tarjetas: un recuadro
+         con un filete dorado fino, como si el "404" fuera una obra más
+         colgada en la sala, solo que esta vino con el cuadro vacío. */
+      .frame {
+        position: relative;
+        padding: 2.5rem 2rem;
+        background: linear-gradient(155deg, #221f1a, #1a1815);
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .frame::after {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border: 1px solid var(--color-accent);
+        opacity: 0.4;
+        border-radius: 3px;
+        pointer-events: none;
+      }
+
+      .code {
+        font-family: var(--font-display);
+        font-size: 4.5rem;
+        font-weight: 600;
+        color: var(--color-accent);
+        margin: 0;
+        line-height: 1;
+      }
+
+      .title {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        margin: 0.75rem 0 0.5rem;
+      }
+
+      .message {
+        color: var(--color-text-muted);
+        font-size: 0.95rem;
+        margin: 0 0 1.75rem;
+        line-height: 1.5;
+      }
+
+      .btn-home {
+        display: inline-block;
+        background: var(--color-accent);
+        color: #1b1a17;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.7rem 1.75rem;
+        border-radius: 999px;
+        transition: background 0.15s ease;
+      }
+
+      .btn-home:hover {
+        background: var(--color-accent-hover);
+      }
+
+      .brand {
+        margin-top: 2rem;
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        color: var(--color-text-muted);
+        letter-spacing: 0.02em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="not-found">
+      <div class="frame">
+        <p class="code">404</p>
+        <h1 class="title">Esta obra no está en exhibición</h1>
+        <p class="message">
+          La página que buscas no existe o fue movida. Vuelve a la galería para
+          seguir mirando.
+        </p>
+        <a class="btn-home" href="/">Volver a la galería</a>
+      </div>
+      <p class="brand">Artwork Gallery</p>
+    </div>
+  </body>
+</html>
