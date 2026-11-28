@@ -81,48 +81,46 @@
   }
 
   /* Botón de hamburguesa: tres barras que se transforman en una X. */
-  .header-toggle {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    -webkit-appearance: none;
-    appearance: none;
+    .header-toggle {
+    display: block;
+    position: relative;
+    z-index: 3;
     width: 42px;
     height: 42px;
-    padding: 0 10px;
+    padding: 0;
     background: none;
     border: 1px solid var(--color-border);
     border-radius: 999px;
-    position: relative;
-    z-index: 3;
+    -webkit-appearance: none;
+    appearance: none;
     transition: border-color 0.15s ease;
-    align-items: center;
   }
 
   .header-toggle span {
-    display: block;
+    position: absolute;
+    left: 10px;
     width: 20px;
     height: 2px;
     background: var(--color-text);
     border-radius: 2px;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    transition: transform 0.2s ease, opacity 0.2s ease, top 0.2s ease;
   }
 
-  .header-toggle:hover,
-  .header-toggle--open {
-    border-color: var(--color-accent);
+  .header-toggle span:nth-child(1) {
+    top: 13px;
   }
 
-  .header-toggle span {
-    display: block;
-    height: 2px;
-    background: var(--color-text);
-    border-radius: 2px;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+  .header-toggle span:nth-child(2) {
+    top: 19px;
+  }
+
+  .header-toggle span:nth-child(3) {
+    top: 25px;
   }
 
   .header-toggle--open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
+    top: 19px;
+    transform: rotate(45deg);
   }
 
   .header-toggle--open span:nth-child(2) {
@@ -130,7 +128,13 @@
   }
 
   .header-toggle--open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
+    top: 19px;
+    transform: rotate(-45deg);
+  }
+
+  .header-toggle:hover,
+  .header-toggle--open {
+    border-color: var(--color-accent);
   }
 
   .header-backdrop {
