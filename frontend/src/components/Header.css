@@ -85,7 +85,8 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 5px;
+    -webkit-appearance: none;
+    appearance: none;
     width: 42px;
     height: 42px;
     padding: 0 10px;
@@ -95,6 +96,10 @@
     position: relative;
     z-index: 3;
     transition: border-color 0.15s ease;
+  }
+
+  .header-toggle span + span {
+    margin-top: 5px;
   }
 
   .header-toggle:hover,
@@ -125,7 +130,10 @@
   .header-backdrop {
     display: block;
     position: fixed;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     z-index: 1;
   }
 

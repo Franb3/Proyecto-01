@@ -39,8 +39,13 @@ function Header({ onOpenAuth, view, onChangeView }) {
     const handleChange = (e) => {
       if (e.matches) setMenuOpen(false);
     };
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener("change", handleChange);
+      return () => mediaQuery.removeEventListener("change", handleChange);
+    }
+    // Safari antiguo (iOS < 14)
+    mediaQuery.addListener(handleChange);
+    return () => mediaQuery.removeListener(handleChange);
   }, []);
 
   const handleChangeView = (nextView) => {
