@@ -1,12 +1,14 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import "./Header.css";
 
 /* *
- * Encabezado del sitio. Muestra el nombre del usuario logueado y un
- * botón para cerrar sesión, o un botón para abrir el panel de
- * login/registro si nadie ha iniciado sesión. También tiene el
- * selector "Galería" / "Mis obras" (este último solo si hay sesión).
+ * Encabezado del sitio. En pantallas anchas muestra la navegación en línea;
+ * en celulares (<= 640px) la navegación se esconde detrás de un botón de
+ * hamburguesa que abre un menú desplegable.
+ *
+ * Incluye el selector "Galería" / "Mis obras" (este último solo con sesión),
+ * el nombre del usuario y el botón de cerrar/iniciar sesión.
  *
  * @param {{
  *   onOpenAuth: () => void,
@@ -16,14 +18,60 @@ import "./Header.css";
  */
 function Header({ onOpenAuth, view, onChangeView }) {
   const { user, isAuthenticated, logout } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  // Con el menú abierto: Escape lo cierra.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
+  // Si la pantalla pasa a ser ancha (por ejemplo, al girar una tablet),
+  // se cierra el menú para que no reaparezca abierto al volver a angosta.
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 641px)");
+    const handleChange = (e) => {
+      if (e.matches) setMenuOpen(false);
+    };
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
+
+  const handleChangeView = (nextView) => {
+    onChangeView(nextView);
+    closeMenu();
+  };
 
   return (
     <header className="header">
       <h1>Artwork Gallery</h1>
-      <nav className="header-nav">
+
+      <button
+        type="button"
+        className={`header-toggle ${menuOpen ? "header-toggle--open" : ""}`}
+        onClick={() => setMenuOpen((open) => !open)}
+        aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+        aria-expanded={menuOpen}
+        aria-controls="main-nav"
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+
+      {/* Fondo invisible: un toque fuera del menú lo cierra (solo existe en móvil). */}
+      {menuOpen && <div className="header-backdrop" onClick={closeMenu} aria-hidden="true" />}
+
+      <nav id="main-nav" className={`header-nav ${menuOpen ? "header-nav--open" : ""}`}>
         <button
           className={`nav-link ${view === "gallery" ? "nav-link--active" : ""}`}
-          onClick={() => onChangeView("gallery")}
+          onClick={() => handleChangeView("gallery")}
         >
           Galería
         </button>
@@ -31,7 +79,7 @@ function Header({ onOpenAuth, view, onChangeView }) {
         {isAuthenticated && (
           <button
             className={`nav-link ${view === "mine" ? "nav-link--active" : ""}`}
-            onClick={() => onChangeView("mine")}
+            onClick={() => handleChangeView("mine")}
           >
             Mis obras
           </button>
@@ -42,12 +90,24 @@ function Header({ onOpenAuth, view, onChangeView }) {
             <span>
               Hola, <strong>{user.username}</strong>
             </span>
-            <button className="btn-link" onClick={logout}>
+            <button
+              className="btn-link"
+              onClick={() => {
+                logout();
+                closeMenu();
+              }}
+            >
               Cerrar sesión
             </button>
           </div>
         ) : (
-          <button className="btn-link" onClick={onOpenAuth}>
+          <button
+            className="btn-link"
+            onClick={() => {
+              onOpenAuth();
+              closeMenu();
+            }}
+          >
             Iniciar sesión
           </button>
         )}

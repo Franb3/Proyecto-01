@@ -5,6 +5,7 @@
   padding: 1.75rem 2rem 1.5rem;
   border-bottom: 1px solid var(--color-border);
   position: relative;
+  z-index: 40;
   max-width: 1100px;
   margin: 0 auto;
   width: 100%;
@@ -59,12 +60,15 @@
   flex-wrap: wrap;
 }
 
+/* El botón de hamburguesa y el fondo solo existen en móvil. */
+.header-toggle,
+.header-backdrop {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.85rem;
-    padding: 1.25rem 1.25rem 1.1rem;
+    padding: 1.1rem 1.25rem;
   }
 
   .header::after {
@@ -72,9 +76,116 @@
     right: 1.25rem;
   }
 
+  .header h1 {
+    font-size: 1.25rem;
+  }
+
+  /* Botón de hamburguesa: tres barras que se transforman en una X. */
+  .header-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 0 10px;
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    position: relative;
+    z-index: 3;
+    transition: border-color 0.15s ease;
+  }
+
+  .header-toggle:hover,
+  .header-toggle--open {
+    border-color: var(--color-accent);
+  }
+
+  .header-toggle span {
+    display: block;
+    height: 2px;
+    background: var(--color-text);
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .header-toggle--open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .header-toggle--open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .header-toggle--open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .header-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+  }
+
+  /* Menú desplegable bajo el encabezado, con el mismo marco de las tarjetas. */
   .header-nav {
-    width: 100%;
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 1rem;
+    right: 1rem;
+    z-index: 2;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 0.5rem 1.25rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .header-nav--open {
+    display: flex;
+    animation: menu-in 0.18s ease;
+  }
+
+  .nav-link {
+    text-align: left;
+    padding: 0.95rem 0;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-session {
     justify-content: space-between;
-    gap: 1rem;
+    padding: 0.95rem 0 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .header-nav > .btn-link {
+    text-align: left;
+    padding: 0.95rem 0 0.75rem;
+    font-size: 1rem;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-nav--open {
+    animation: none;
   }
 }
