@@ -74,22 +74,23 @@ function Header({ onOpenAuth, view, onChangeView }) {
       {menuOpen && <div className="header-backdrop" onClick={closeMenu} aria-hidden="true" />}
 
       <nav id="main-nav" className={`header-nav ${menuOpen ? "header-nav--open" : ""}`}>
-        <button
-          className={`nav-link ${view === "gallery" ? "nav-link--active" : ""}`}
-          onClick={() => handleChangeView("gallery")}
-        >
-          Galería
-        </button>
+                {isAuthenticated && (
+          <>
+            <button
+              className={`nav-link ${view === "gallery" ? "nav-link--active" : ""}`}
+              onClick={() => handleChangeView("gallery")}
+            >
+              Galería
+            </button>
 
-        {isAuthenticated && (
-          <button
-            className={`nav-link ${view === "mine" ? "nav-link--active" : ""}`}
-            onClick={() => handleChangeView("mine")}
-          >
-            Mis obras
-          </button>
+            <button
+              className={`nav-link ${view === "mine" ? "nav-link--active" : ""}`}
+              onClick={() => handleChangeView("mine")}
+            >
+              Mis obras
+            </button>
+          </>
         )}
-
         {isAuthenticated ? (
           <div className="header-session">
             <span>
