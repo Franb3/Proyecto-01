@@ -96,10 +96,16 @@
     position: relative;
     z-index: 3;
     transition: border-color 0.15s ease;
+    align-items: center;
   }
 
-  .header-toggle span + span {
-    margin-top: 5px;
+  .header-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--color-text);
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
   }
 
   .header-toggle:hover,
